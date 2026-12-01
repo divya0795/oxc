@@ -159,7 +159,8 @@ Debug builds run a semantic oracle (`src/semantic_oracle.rs`) after every pass
 flush. One walk of the live program checks that scoping matches it: no live
 reference is pruned, no pruned reference is still listed, references in read or
 write positions carry the matching flags, live direct `eval` calls keep their
-scope flags, and no pruned redeclaration is still declared. These checks cover
+scope flags, no pruned redeclaration is still declared, and the symbol usage
+table matches the resolved references. These checks cover
 bookkeeping, not arbitrary runtime equivalence.
 
 ## Known Limitations
