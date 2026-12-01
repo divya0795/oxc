@@ -155,9 +155,12 @@ cargo run -p oxc_minifier --example minifier -- test.js --twice
 
 ## Semantic Bookkeeping Checks
 
-Debug builds run over-prune and under-prune guards in `src/compression_pass.rs`
-to catch inconsistencies between live AST references and semantic scoping.
-These guards check bookkeeping, not arbitrary runtime equivalence.
+Debug builds run a semantic oracle (`src/semantic_oracle.rs`) after every pass
+flush. One walk of the live program checks that scoping matches it: no live
+reference is pruned, no pruned reference is still listed, references in read or
+write positions carry the matching flags, live direct `eval` calls keep their
+scope flags, and no pruned redeclaration is still declared. These checks cover
+bookkeeping, not arbitrary runtime equivalence.
 
 ## Known Limitations
 
